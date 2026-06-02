@@ -1277,7 +1277,7 @@ function downloadCanvasCard() {
   ctx.fillStyle = '#b30000';
   ctx.font = '11px serif';
   ctx.textAlign = 'center';
-  ctx.fillText('✦ NOCTURNE', w/2, 60);
+  ctx.fillText('NOCTURNE', w/2, 60);
   ctx.fillStyle = '#8a7f74';
   ctx.font = 'italic 16px serif';
   const words = quote.split(' ');
