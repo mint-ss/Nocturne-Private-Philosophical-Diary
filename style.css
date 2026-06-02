@@ -1223,28 +1223,6 @@ input[type="date"].filter-select::-webkit-calendar-picker-indicator {
 
 
 
-
-
-/* Mobile အတွက် Date Input ၏ Placeholder ပြဿနာကို ဖြေရှင်းခြင်း */
-.filter-select[type="date"] {
-  position: relative;
-}
-
-/* Date ရွေးချယ်မထားသေးလျှင် အလွတ်မဖြစ်စေဘဲ "Date" ဟု ပြထားမည် */
-.filter-select[type="date"]::before {
-  content: attr(data-placeholder);
-  width: 100%;
-  color: var(--text-muted); /* သင့် Theme အရ အရောင်ပြောင်းနိုင်သည် */
-}
-
-/* Date ရွေးချယ်ပြီးပါက placeholder ပျောက်သွားမည် */
-.filter-select[type="date"]:valid::before {
-  display: none;
-}
-
-
-
-
 /* ===== STATS LAYOUT ===== */
 .stats-layout {
   padding: 48px 56px;

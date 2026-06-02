@@ -1365,20 +1365,6 @@ function setupMoodStats() {
   if (archDate) archDate.addEventListener('change', () => renderArchives());
 
 
-
-
-  // Date ရွေးချယ်လိုက်တိုင်း CSS ပုံစံပြောင်းစေရန်
-  archDate.addEventListener('change', function () {
-    if (this.value) {
-      this.style.color = "var(--text-primary)"; // ရက်စွဲရွေးပြီးရင် အရောင်ပြောင်း
-    } else {
-      this.style.color = "var(--text-secondary)";
-    }
-  });
-
-
-
-
 }
 
 function renderStats() {
