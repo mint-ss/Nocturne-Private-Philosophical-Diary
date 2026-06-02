@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Nocturne — Private Philosophical Diary</title>
+<link rel="icon" type="image/jpg" href="img/nocturne.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;600;700&family=Playfair+Display:ital,wght@0,400;0,500;1,400;1,500&family=DM+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- VELVET BREATH OVERLAY -->
+<div id="velvetBreath" class="overlay hidden">
+  <div class="breath-container">
+    <div class="breath-orb" id="breathOrb"></div>
+    <p class="breath-label" id="breathLabel">Inhale</p>
+    <p class="breath-instruction">Before you write, let stillness arrive first.</p>
+    <button class="btn-skip" id="skipBreath">I am ready to write →</button>
+  </div>
+</div>
+
+<!-- MIDNIGHT WHISPER OVERLAY -->
+<div id="midnightWhisper" class="overlay hidden">
+  <div class="whisper-container">
+    <!-- <div class="whisper-icon">✦</div> -->
+    <p class="whisper-label">The Midnight Whisper</p>
+    <p class="whisper-text" id="whisperText"></p>
+    <button class="btn-whisper-close" id="whisperClose">Carry this with me</button>
+  </div>
+</div>
+
+<!-- BURN ANIMATION OVERLAY -->
+<div id="burnOverlay" class="overlay hidden">
+  <canvas id="burnCanvas"></canvas>
+  <p class="burn-text">Released into the dark.</p>
+</div>
+
+<!-- DESKTOP SIDEBAR -->
+<nav class="sidebar" id="sidebar">
+  <div class="sidebar-logo">
+    <!-- <span class="logo-symbol">✦</span> -->
+    <span class="logo-text">Nocturne</span>
+  </div>
+  <div class="sidebar-nav">
+    <button class="nav-icon active" data-tab="sanctuary" title="The Sanctuary">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3L3 9v12h6v-6h6v6h6V9L12 3z"/></svg>
+      <span>Sanctuary</span>
+    </button>
+    <button class="nav-icon" data-tab="archives" title="Archives">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v4H4zM4 10h16v10H4z"/><path d="M9 14h6"/></svg>
+      <span>Archives</span>
+    </button>
+    <button class="nav-icon" data-tab="canvas" title="Nocturne Canvas">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+      <span>Canvas</span>
+    </button>
+    <button class="nav-icon" data-tab="dichotomy" title="Dichotomy of Control">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+      <span>Control</span>
+    </button>
+    <button class="nav-icon" data-tab="stats" title="Mood Statistics">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+      <span>Statistics</span>
+    </button>
+    <button class="nav-icon" data-tab="settings" title="Settings">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+      <span>Settings</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MAIN CONTENT -->
+<main class="main-content">
+
+  <!-- TAB: SANCTUARY -->
+  <section class="tab-panel active" id="tab-sanctuary">
+    <div class="sanctuary-layout">
+
+      <!-- CENTER: Writing Panel -->
+      <div class="writing-panel">
+        <div class="panel-header">
+          <h1 class="panel-title">The Sanctuary</h1>
+          <p class="panel-date" id="currentDate"></p>
+        </div>
+
+        <!-- Reflection Prompt -->
+        <div class="reflection-prompt" id="reflectionPrompt">
+          <span class="prompt-star">✦</span>
+          <p id="promptText"></p>
+          <button class="btn-new-prompt" id="newPromptBtn" title="New prompt">↺</button>
+        </div>
+
+        <!-- Burn After Writing Toggle -->
+        <div class="mode-toggle-row">
+          <label class="mode-toggle">
+            <input type="checkbox" id="burnMode">
+            <span class="toggle-slider"></span>
+            <span class="toggle-label">🔥 Burn After Writing</span>
+          </label>
+          <span class="mode-hint" id="modeHint">Entries will be saved to your sanctuary</span>
+        </div>
+
+        <!-- Textarea -->
+        <div class="textarea-wrapper">
+          <textarea id="diaryText" class="diary-textarea" placeholder="Let your thoughts unspool here…"></textarea>
+        </div>
+
+        <!-- Mood Selector -->
+        <div class="mood-section">
+          <p class="mood-label">How does this moment feel?</p>
+          <div class="mood-grid" id="moodGrid"></div>
+        </div>
+
+        <!-- Cognitive Reframing (shows when negative mood) -->
+        <div class="reframing-section hidden" id="reframingSection">
+          <div class="reframing-header">
+            <span>✦</span> Cognitive Reframing
+          </div>
+          <div class="reframing-questions">
+            <div class="reframe-q">
+              <p class="reframe-label">What lesson might this hold?</p>
+              <textarea class="reframe-input" placeholder="What I'm learning from this…"></textarea>
+            </div>
+            <div class="reframe-q">
+              <p class="reframe-label">What can I actually control right now?</p>
+              <textarea class="reframe-input" placeholder="Within my reach…"></textarea>
+            </div>
+          </div>
+        </div>
+
+        <!-- Action Buttons -->
+        <div class="action-row">
+          <button class="btn-secondary" id="shadowWorkBtn">Shadow Work</button>
+          <div class="primary-actions">
+            <button class="btn-burn hidden" id="releaseBtn">Release →</button>
+            <button class="btn-save" id="saveBtn">Save to Sanctuary</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- RIGHT PANEL: Echoes & Context -->
+      <aside class="side-panel" id="sidePanel">
+        <!-- Echoes of the Past -->
+        <div class="echoes-section" id="echoesSection">
+          <h3 class="side-title">Echoes of the Past</h3>
+          <p class="side-subtitle">Words you once wrote on lighter days</p>
+          <div id="echoesContent" class="echoes-content">
+            <p class="no-echoes">Your echoes will appear here when you've written on brighter days.</p>
+          </div>
+        </div>
+
+        <!-- Shadow Work Prompts -->
+        <div class="shadow-panel hidden" id="shadowPanel">
+          <!-- <hr class="section-divider"> -->
+          <h3 class="side-title">Shadow Work</h3>
+          <p class="side-subtitle">Deep reflections for the brave</p>
+          <div class="shadow-prompt-card" id="shadowPromptCard"></div>
+          <button class="btn-new-shadow" id="newShadowBtn">↺ New Question</button>
+        </div>
+      </aside>
+
+    </div>
+  </section>
+
+  <!-- TAB: ARCHIVES -->
+  <section class="tab-panel" id="tab-archives">
+    <div class="archives-layout">
+      <div class="archives-header">
+        <h1 class="panel-title">Archives</h1>
+        <p class="archives-subtitle">Every word you've surrendered to the dark</p>
+        <div class="archives-search">
+          <input type="text" id="searchInput" class="search-input" placeholder="Search your entries…">
+        </div>
+      </div>
+      <div class="filter-row">
+        <select class="filter-select" id="archiveMoodFilter">
+          <option value="">All moods</option>
+          <option value="serene">🌿 Serene</option>
+          <option value="grateful">✨ Grateful</option>
+          <option value="inspired">🔥 Inspired</option>
+          <option value="hopeful">🌅 Hopeful</option>
+          <option value="content">☁️ Content</option>
+          <option value="nostalgic">🕰️ Nostalgic</option>
+          <option value="melancholy">🌧️ Melancholy</option>
+          <option value="overwhelmed">🌪️ Overwhelmed</option>
+          <option value="restless">⚡ Restless</option>
+          <option value="anxious">🌑 Anxious</option>
+          <option value="grief">🖤 Grief</option>
+          <option value="numb">🩶 Numb</option>
+        </select>
+        <input type="date" class="filter-select" id="archiveDateFilter">
+      </div>
+      <div class="archives-grid" id="archivesGrid">
+        <p class="no-entries">No entries yet. Begin in The Sanctuary.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: CANVAS -->
+  <section class="tab-panel" id="tab-canvas">
+    <div class="canvas-layout">
+      <div class="canvas-header">
+        <h1 class="panel-title">Nocturne Canvas</h1>
+        <p class="archives-subtitle">Transform your words into art</p>
+      </div>
+      <div class="canvas-preview" id="canvasPreview">
+        <div class="canvas-card" id="exportCard">
+          <div class="export-card-inner">
+            <div class="export-logo">NOCTURNE</div>
+            <p class="export-quote" id="exportQuote">Select an entry from your archives to display here.</p>
+            <div class="export-meta">
+              <span id="exportMood">—</span>
+              <span id="exportDate">—</span>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="canvas-controls">
+        <select class="select-entry" id="selectEntry">
+          <option value="">Select an entry…</option>
+        </select>
+        <button class="btn-save" id="downloadCard">Download Card</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: DICHOTOMY -->
+  <section class="tab-panel" id="tab-dichotomy">
+    <div class="dichotomy-layout">
+      <div class="dichotomy-header">
+        <h1 class="panel-title">Dichotomy of Control</h1>
+        <p class="archives-subtitle">Stoic clarity for the restless mind</p>
+      </div>
+      <div class="dichotomy-input-section">
+        <p class="dichotomy-prompt">What weighs on your mind right now?</p>
+        <textarea id="worryInput" class="worry-input" placeholder="Write what troubles you…"></textarea>
+        <button class="btn-save" id="analyzeBtn">Analyse with Stoic Clarity</button>
+      </div>
+      <div class="dichotomy-grid hidden" id="dichotomyGrid">
+        <div class="control-box within">
+          <h3>Within My Control</h3>
+          <p class="control-hint">My responses, my effort, my choices</p>
+          <textarea class="control-input" id="withinControl" placeholder="What I can actually do…"></textarea>
+        </div>
+        <div class="control-box without">
+          <h3>Beyond My Control</h3>
+          <div class="release-glow"></div>
+          <p class="control-hint">Let these go with grace</p>
+          <textarea class="control-input" id="beyondControl" placeholder="What I must release…"></textarea>
+          <p class="release-reminder">✦ Practice releasing these with compassion</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: STATS -->
+  <section class="tab-panel" id="tab-stats">
+    <div class="stats-layout">
+      <div class="stats-header">
+        <h1 class="panel-title">Mood Statistics</h1>
+        <p class="archives-subtitle">Patterns in your emotional landscape</p>
+      </div>
+      <!-- Filters -->
+      <div class="stats-filters">
+        <select class="filter-select" id="statsMoodFilter">
+          <option value="">All moods</option>
+          <option value="serene">🌿 Serene</option>
+          <option value="grateful">✨ Grateful</option>
+          <option value="inspired">🔥 Inspired</option>
+          <option value="hopeful">🌅 Hopeful</option>
+          <option value="content">☁️ Content</option>
+          <option value="nostalgic">🕰️ Nostalgic</option>
+          <option value="melancholy">🌧️ Melancholy</option>
+          <option value="overwhelmed">🌪️ Overwhelmed</option>
+          <option value="restless">⚡ Restless</option>
+          <option value="anxious">🌑 Anxious</option>
+          <option value="grief">🖤 Grief</option>
+          <option value="numb">🩶 Numb</option>
+        </select>
+        <select class="filter-select" id="statsDateFilter">
+          <option value="">All time</option>
+          <option value="7">Last 7 days</option>
+          <option value="14">Last 14 days</option>
+          <option value="30">Last 30 days</option>
+          <option value="90">Last 90 days</option>
+        </select>
+      </div>
+      <p class="no-entries hidden" id="statsEmpty">No entries yet. Begin writing in The Sanctuary.</p>
+      <!-- Totals row -->
+      <div class="stat-totals" id="statsTotals"></div>
+      <!-- Charts row -->
+      <div class="charts-row">
+        <!-- Donut -->
+        <div class="chart-card donut-card">
+          <h3 class="chart-title">Mood Distribution</h3>
+          <div class="donut-wrapper">
+            <canvas id="donutCanvas" width="200" height="200"></canvas>
+          </div>
+        </div>
+        <!-- Trend -->
+        <div class="chart-card trend-card">
+          <h3 class="chart-title">Weekly Emotional Trend</h3>
+          <p class="chart-subtitle">Positive above · Negative below the line</p>
+          <div class="trend-wrapper">
+            <canvas id="trendCanvas" height="180"></canvas>
+          </div>
+        </div>
+      </div>
+      <!-- Breakdown bars -->
+      <div class="chart-card">
+        <h3 class="chart-title">Mood Breakdown</h3>
+        <div id="moodBreakdown" class="mood-breakdown"></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TAB: SETTINGS -->
+  <section class="tab-panel" id="tab-settings">
+    <div class="settings-layout">
+      <div class="settings-header">
+        <h1 class="panel-title">Settings</h1>
+        <p class="archives-subtitle">Your sanctuary, your rules</p>
+      </div>
+      <div class="settings-section">
+        <h3 class="settings-section-title">Data</h3>
+        <div class="settings-row">
+          <div>
+            <p class="settings-label">Export Journal</p>
+            <p class="settings-desc">Download all entries as a JSON backup</p>
+          </div>
+          <button class="btn-settings" id="exportData">Export</button>
+        </div>
+        <div class="settings-row">
+          <div>
+            <p class="settings-label">Import Journal</p>
+            <p class="settings-desc">Restore from a previous backup</p>
+          </div>
+          <label class="btn-settings" for="importFile">Import</label>
+          <input type="file" id="importFile" accept=".json" style="display:none">
+        </div>
+        <div class="settings-row danger-row">
+          <div>
+            <p class="settings-label">Clear All Data</p>
+            <p class="settings-desc">Permanently erase your sanctuary</p>
+          </div>
+          <button class="btn-danger" id="clearData">Clear</button>
+        </div>
+      </div>
+      <div class="settings-section">
+        <h3 class="settings-section-title">About</h3>
+        <div class="settings-about">
+          <p class="about-text">Nocturne is a private philosophical diary that lives only on your device. No server, no account, no surveillance. Your thoughts are yours alone.</p>
+          <p class="about-version">v1.0 · Local Storage · 100% Private</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<!-- MOBILE BOTTOM NAV -->
+<nav class="mobile-nav" id="mobileNav">
+  <button class="mobile-nav-btn active" data-tab="sanctuary">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M12 3L3 9v12h6v-6h6v6h6V9L12 3z"/></svg>
+    <span>Sanctuary</span>
+  </button>
+  <button class="mobile-nav-btn" data-tab="archives">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M4 4h16v4H4zM4 10h16v10H4z"/></svg>
+    <span>Archives</span>
+  </button>
+  <button class="mobile-nav-btn" data-tab="canvas">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><rect x="3" y="3" width="18" height="18" rx="2"/><path d="M8 12h8M12 8v8"/></svg>
+    <span>Canvas</span>
+  </button>
+  <button class="mobile-nav-btn" data-tab="dichotomy">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="9"/><path d="M12 3v18M3 12h18"/></svg>
+    <span>Control</span>
+  </button>
+  <button class="mobile-nav-btn" data-tab="stats">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+    <span>Stats</span>
+  </button>
+  <button class="mobile-nav-btn" data-tab="settings">
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83-2.83l.06-.06A1.65 1.65 0 0 0 4.68 15a1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 2.83-2.83l.06.06A1.65 1.65 0 0 0 9 4.68a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 2.83l-.06.06A1.65 1.65 0 0 0 19.4 9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+    <span>Settings</span>
+  </button>
+</nav>
+
+<!-- ENTRY DETAIL MODAL -->
+<div class="modal-overlay hidden" id="entryModal">
+  <div class="modal-box">
+    <button class="modal-close" id="modalClose">✕</button>
+    <div class="modal-mood" id="modalMood"></div>
+    <p class="modal-date" id="modalDate"></p>
+    <p class="modal-text" id="modalText"></p>
+    <button class="btn-danger-sm" id="modalDelete">Delete this entry</button>
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
